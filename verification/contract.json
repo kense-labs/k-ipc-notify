@@ -1,0 +1,8 @@
+{
+  "scope": "进程间变更通知信号器，按单调递增版本号向在线对端发送通知并在对端消失后立即停止等待。",
+  "domain": "对端存活、通知版本号与旧版本比对共 32 组变更通知校验。",
+  "mutant": [
+    "    if version <= n.last_version {",
+    "    if version < n.last_version {"
+  ]
+}
