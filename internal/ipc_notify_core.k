@@ -1,4 +1,4 @@
-namespace core;
+namespace ipc_notify_core;
 
 import std;
 

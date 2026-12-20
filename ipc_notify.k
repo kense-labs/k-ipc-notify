@@ -1,7 +1,7 @@
 namespace ipc_notify;
 
 import std;
-import .internal.core;
+import .internal.ipc_notify_core;
 
 struct PeerNotifier {
     peer_alive:   bool = true,
@@ -23,7 +23,7 @@ fn notify_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn notify_peer(n: PeerNotifier&, version: i64) -> NotifyOutcome {
-    if !core::peer_ready(n.peer_alive, n.closed) {
+    if !ipc_notify_core::peer_ready(n.peer_alive, n.closed) {
         n.closed = true;
         return NotifyOutcome { ok: false, rc: 1, version: n.last_version };
     }
