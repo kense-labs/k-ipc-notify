@@ -1,6 +1,6 @@
 # k-ipc-notify
 
-K1116 · 变更信号 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1116 · 变更信号 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 进程间变更通知信号器，按单调递增版本号向在线对端发送通知并在对端消失后立即停止等待。
 
@@ -11,7 +11,7 @@ K1116 · 变更信号 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ipc_notify;`：
 
 ```sh
-k add kense-labs/k-ipc-notify --version "^0.1.0"
+k add kense-labs/k-ipc-notify --version "^0.1.1"
 k lock
 k audit
 ```
