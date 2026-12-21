@@ -16,13 +16,13 @@ struct NotifyOutcome {
     version: i64  = 0,
 }
 
-fn notify_diagnostic(rc: i64) -> const u8[:] {
+inline fn notify_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "peer disappeared; notifier closed"; }
     return "stale or non-monotonic notification version";
 }
 
-fn notify_peer(n: PeerNotifier&, version: i64) -> NotifyOutcome {
+inline fn notify_peer(n: PeerNotifier&, version: i64) -> NotifyOutcome {
     if !ipc_notify_core::peer_ready(n.peer_alive, n.closed) {
         n.closed = true;
         return NotifyOutcome { ok: false, rc: 1, version: n.last_version };
